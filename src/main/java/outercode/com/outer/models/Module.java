@@ -1,11 +1,10 @@
 package outercode.com.outer.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -20,4 +19,11 @@ public class Module {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private Integer sequence;
+
+    @ManyToOne
+    @JoinColumn(name = "course_id")
+    private Course course;
+
+    @OneToMany(mappedBy = "module")
+    private List<Lesson> lessons = new ArrayList<>();
 }

@@ -3,6 +3,8 @@ package outercode.com.outer.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -29,4 +31,11 @@ public class Lesson {
     private Integer duration;
 
     private Integer sequence;
+
+    @ManyToOne
+    @JoinColumn(name = "module_id")
+    private Module module;
+
+    @OneToMany(mappedBy = "lesson")
+    private List<LessonProgress> lessonProgresses = new ArrayList<>();
 }

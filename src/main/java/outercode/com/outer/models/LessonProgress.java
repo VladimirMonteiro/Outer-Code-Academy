@@ -22,4 +22,8 @@ public class LessonProgress {
     private Boolean completed;
 
     private LocalDateTime completedAt;
+
+    @ManyToOne
+    @JoinColumn(name = "lesson_id")
+    private Lesson lesson;
 }

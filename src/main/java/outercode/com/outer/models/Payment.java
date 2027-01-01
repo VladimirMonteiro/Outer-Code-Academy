@@ -33,4 +33,8 @@ public class Payment {
 
     private String transactionId;
     private LocalDateTime paymentDate;
+
+    @ManyToOne
+    @JoinColumn(name = "enrollment_id")
+    private Enrollment enrollment;
 }

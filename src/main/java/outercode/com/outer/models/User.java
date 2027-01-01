@@ -5,7 +5,7 @@ import lombok.*;
 import outercode.com.outer.models.enums.UserRole;
 
 import java.time.LocalDate;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
@@ -34,4 +34,10 @@ public class User {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private UserRole role;
+
+    @OneToMany(mappedBy = "user")
+    private List<Course> courses = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private Set<Enrollment> enrollments = new HashSet<>();
 }

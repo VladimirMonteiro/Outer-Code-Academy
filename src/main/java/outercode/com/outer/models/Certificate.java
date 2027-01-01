@@ -26,4 +26,8 @@ public class Certificate {
 
     @Column(nullable = false)
     private String fileUrl;
+
+    @OneToOne
+    @JoinColumn(name = "enrollment_id", nullable = false, unique = true)
+    private Enrollment enrollment;
 }
